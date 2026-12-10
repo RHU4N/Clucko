@@ -38,9 +38,8 @@ export const LoginRegisterScreen = () => {
                     </Text>
                 </View>
 
-                {/* onPress do Entrar será ligado à LoginScreen quando ela existir */}
                 <View style={styles.actions}>
-                    <BtnPrimary title="Entrar" />
+                    <BtnPrimary title="Entrar" onPress={() => navigation.navigate("login")} />
                     <BtnSign title="Criar conta" onPress={() => navigation.navigate("register")} />
                 </View>
 
