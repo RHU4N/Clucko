@@ -13,6 +13,7 @@ export const InputInformation = ({
     onChangeText,
     keyboardType,
     autoCapitalize,
+    autoCorrect,
     secureTextEntry,
 }) => {
     // Cada campo de senha guarda se está mostrando ou não o texto
@@ -33,6 +34,7 @@ export const InputInformation = ({
                     onChangeText={onChangeText}
                     keyboardType={keyboardType}
                     autoCapitalize={autoCapitalize}
+                    autoCorrect={autoCorrect}
                     secureTextEntry={secureTextEntry && !showPassword}
                 />
 
