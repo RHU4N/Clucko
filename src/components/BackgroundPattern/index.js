@@ -99,6 +99,18 @@ const patterns = {
         { group: "B", top: "94%", left: "83%", rotate: "11deg" },
         { group: "A", top: "94%", left: "4%", rotate: "-17deg" },
     ],
+    // só a área Off White de cima (header + foto)
+    productDetails: [
+        { group: "A", top: "0%", left: "0%", rotate: "16deg" },
+        { group: "B", top: "4%", left: "78%", rotate: "11deg" },
+        { group: "C", top: "16%", left: "20%", rotate: "11deg", scale: 0.7 },
+        { group: "D", top: "29%", left: "85%", rotate: "15deg" },
+        { group: "A", top: "43%", left: "-3%", rotate: "-8deg" },
+        { group: "B", top: "49%", left: "82%", rotate: "-13deg" },
+        { group: "C", top: "70%", left: "6%", rotate: "-17deg" },
+        { group: "A", top: "80%", left: "81%", rotate: "-23deg" },
+        { group: "D", top: "79%", left: "33%", rotate: "-11deg", scale: 0.8 },
+    ],
     homeHeader: [
         { group: "C", top: "2%", left: "4%", rotate: "15deg" },
         { group: "B", top: "9%", left: "77%", rotate: "-12deg" },
