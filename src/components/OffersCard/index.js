@@ -1,4 +1,4 @@
-import { Image, Text, View } from "react-native"
+import { Image, Pressable, Text, View } from "react-native"
 import { styles } from "./styles"
 import { BtnCardOffer } from "../btnCardOffer"
 import { formatPrice } from "../../data/products"
@@ -6,7 +6,7 @@ import { formatPrice } from "../../data/products"
 // Card das ofertas rápidas
 export const OffersCard = ({ image, title, description, price, onPress, style }) => {
     return (
-        <View style={[styles.card, style]}>
+        <Pressable style={[styles.card, style]} onPress={onPress}>
             <View style={styles.photoBox}>
                 <Image source={image} style={styles.photo} resizeMode="contain" />
             </View>
@@ -18,6 +18,6 @@ export const OffersCard = ({ image, title, description, price, onPress, style })
                     <BtnCardOffer title="Pedir" onPress={onPress} />
                 </View>
             </View>
-        </View>
+        </Pressable>
     )
 }

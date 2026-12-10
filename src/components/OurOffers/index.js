@@ -6,7 +6,7 @@ import { offers } from "../../data/offers";
 import { products } from "../../data/products";
 
 // Carrossel principal da Home
-export const OurOffers = ({ onOrderPress }) => {
+export const OurOffers = ({ onProductPress }) => {
     const { width } = useWindowDimensions();
     const [activeIndex, setActiveIndex] = useState(0); // bolinha ativa
     const [frontIndex, setFrontIndex] = useState(null); // card tocado (vem para a frente)
@@ -50,7 +50,12 @@ export const OurOffers = ({ onOrderPress }) => {
                     return (
                         <Pressable
                             key={offer.productId}
-                            onPress={() => setFrontIndex(inFront ? null : index)}
+                            // enquanto o dedo (ou o mouse) está no card ele vem pra frente; ao soltar, abre o produto
+                            onPress={() => onProductPress(product.id)}
+                            onPressIn={() => setFrontIndex(index)}
+                            onPressOut={() => setFrontIndex(null)}
+                            onHoverIn={() => setFrontIndex(index)}
+                            onHoverOut={() => setFrontIndex(null)}
                             onLayout={(event) => {
                                 const { x, width: cardWidth } = event.nativeEvent.layout;
                                 centers.current[index] = x + cardWidth / 2;
@@ -68,7 +73,7 @@ export const OurOffers = ({ onOrderPress }) => {
                                 price={product.price}
                                 offer={offer}
                                 rotate={inFront ? 0 : offer.rotate}
-                                onPress={() => onOrderPress(product.id)}
+                                onPress={() => onProductPress(product.id)}
                             />
                         </Pressable>
                     );
