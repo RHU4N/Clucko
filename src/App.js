@@ -10,10 +10,12 @@ NativeSplashScreen.preventAutoHideAsync().catch(() => {});
 
 export default function App() {
   // Fontes carregadas uma única vez para o app inteiro
-  // (os nomes "Fraunces" e "Inter" são os mesmos de src/themes/fonts.js)
+  // (os nomes são os mesmos de src/themes/fonts.js)
   const [fontsLoaded, fontError] = useFonts({
     Fraunces: require("./assets/fonts/Fraunces-VariableFont_SOFT,WONK,opsz,wght.ttf"),
     Inter: require("./assets/fonts/Inter-VariableFont_opsz,wght.ttf"),
+    "Azeret Mono": require("./assets/fonts/AzeretMono-VariableFont_wght.ttf"),
+    "Azeret Mono Italic": require("./assets/fonts/AzeretMono-Italic-VariableFont_wght.ttf"),
   });
 
   if (!fontsLoaded && !fontError) {
