@@ -71,6 +71,20 @@ const patterns = {
         { group: "D", top: "94%", left: "80%", rotate: "11deg" },
         { group: "A", top: "94%", left: "42%", rotate: "9deg", scale: 0.9 },
     ],
+    register: [
+        { group: "B", top: "8%", left: "8%", rotate: "17deg" },
+        { group: "D", top: "1%", left: "49%", rotate: "12deg", scale: 0.8 },
+        { group: "C", top: "4%", left: "82%", rotate: "-12deg" },
+        { group: "D", top: "22%", left: "-9%", rotate: "9deg" },
+        { group: "A", top: "25%", left: "94%", rotate: "-23deg" },
+        { group: "B", top: "47%", left: "-6%", rotate: "-8deg" },
+        { group: "B", top: "62%", left: "64%", rotate: "-18deg", scale: 0.7 },
+        { group: "C", top: "66%", left: "90%", rotate: "15deg" },
+        { group: "D", top: "74%", left: "15%", rotate: "16deg", scale: 0.75 },
+        { group: "D", top: "94%", left: "-4%", rotate: "-17deg" },
+        { group: "B", top: "97%", left: "47%", rotate: "-11deg", scale: 0.8 },
+        { group: "A", top: "97%", left: "84%", rotate: "11deg" },
+    ],
 };
 
 export const BackgroundPattern = ({ variant = "splash", color = colors.colorBlack, opacity = 0.2, size = 1 }) => {
