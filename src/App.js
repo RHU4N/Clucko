@@ -1,30 +1,32 @@
-import { useCallback, useRef, useState } from "react";
 import * as NativeSplashScreen from "expo-splash-screen";
+import { useFonts } from "expo-font";
+import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
-import { SplashScreen } from "./screens/SplashScreen";
+import AppRoutes from "./routes/routes";
+import { colors } from "./themes/colors";
 
+// Mantém o splash nativo visível até as fontes carregarem
 NativeSplashScreen.preventAutoHideAsync().catch(() => {});
 
 export default function App() {
-  // Troque para false após carregar fontes/recursos ou via timer quando <AppRoutes /> estiver pronto
-  const [isSplashVisible, setIsSplashVisible] = useState(true);
-  const didHideNativeSplash = useRef(false);
+  // Fontes carregadas uma única vez para o app inteiro
+  // (os nomes "Fraunces" e "Inter" são os mesmos de src/themes/fonts.js)
+  const [fontsLoaded, fontError] = useFonts({
+    Fraunces: require("./assets/fonts/Fraunces-VariableFont_SOFT,WONK,opsz,wght.ttf"),
+    Inter: require("./assets/fonts/Inter-VariableFont_opsz,wght.ttf"),
+  });
 
-  const handleSplashReady = useCallback(() => {
-    if (didHideNativeSplash.current) return;
-    didHideNativeSplash.current = true;
-    NativeSplashScreen.hideAsync().catch(() => {});
-  }, []);
+  if (!fontsLoaded && !fontError) {
+    return null;
+  }
 
   return (
     <SafeAreaProvider>
-      {isSplashVisible ? (
-        <SplashScreen onReady={handleSplashReady} />
-      ) : (
-        <SafeAreaView style={{ flex: 1 }}>
-          
-        </SafeAreaView>
-      )}
+      {/* Safe Area única para todas as telas */}
+      <SafeAreaView style={{ flex: 1, backgroundColor: colors.colorOffWhite }}>
+        <StatusBar style="dark" />
+        <AppRoutes />
+      </SafeAreaView>
     </SafeAreaProvider>
   );
 }
