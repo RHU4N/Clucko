@@ -9,14 +9,9 @@ export const styles = StyleSheet.create({
         justifyContent: "center",
     },
 
-    background: {
-        position: "absolute",
-        width: "100%",
-        height: "100%",
-    },
-
+    // símbolo C + marca d'água (25%) já combinados no asset: 239 x 256 no Figma
     logo: {
-        width: 180,
-        height: 180,
+        width: 239,
+        height: 256,
     },
 });
