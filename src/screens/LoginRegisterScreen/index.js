@@ -22,7 +22,9 @@ export const LoginRegisterScreen = () => {
                 contentContainerStyle={styles.content}
                 showsVerticalScrollIndicator={false}
             >
-                <Image source={logo} style={styles.logo} resizeMode="contain" />
+                <View style={styles.logoBox}>
+                    <Image source={logo} style={styles.logo} resizeMode="contain" />
+                </View>
 
                 <View style={styles.welcome}>
                     <Text style={styles.title}>Bateu aquela fome?</Text>

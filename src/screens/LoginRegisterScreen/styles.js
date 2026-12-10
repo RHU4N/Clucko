@@ -16,9 +16,14 @@ export const styles = StyleSheet.create({
         paddingBottom: 16,
     },
     // logo completa: 331 x 250 no Figma (79% da largura), mantendo a proporção
-    logo: {
+    logoBox: {
         width: "79%",
         aspectRatio: 331 / 250,
+    },
+    // a imagem preenche a caixa (sem isso ela usa o tamanho original do arquivo)
+    logo: {
+        width: "100%",
+        height: "100%",
     },
     welcome: {
         width: "85%",
