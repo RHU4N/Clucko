@@ -4,6 +4,7 @@ import cluckoG from "../assets/images/LargeBucketFriesSoda.png";
 import cluckoMolhos from "../assets/images/cluckoMolhos.png";
 import cluckaoFriends from "../assets/images/cluckaoFriends.png";
 import multiClucko from "../assets/images/multiCLucko.png";
+import { colors } from "../themes/colors";
 
 // Catálogo mockado: os outros lugares da Home usam estes mesmos produtos pelo id
 export const products = [
@@ -14,6 +15,7 @@ export const products = [
         price: 24.9,
         categories: ["combos", "burgers"],
         image: cluckoBurger,
+        cardColor: colors.colorLightPeach,
         // detalhes (mock: textos e composição demonstrativos)
         subtitle: "Combo individual",
         detailsTitle: "Crocância no pão",
@@ -30,6 +32,7 @@ export const products = [
         price: 29.9,
         categories: ["combos", "frango"],
         image: comboClucko,
+        cardColor: colors.colorLightCream,
         // detalhes (mock: textos e composição demonstrativos)
         subtitle: "Combo principal",
         detailsTitle: "O clássico da casa",
@@ -46,6 +49,7 @@ export const products = [
         price: 69.99,
         categories: ["combos", "frango"],
         image: cluckoG,
+        cardColor: colors.colorLightRose,
         // detalhes (textos do Figma)
         subtitle: "Combo para compartilhar",
         detailsTitle: "Crocância para compartilhar",
@@ -65,6 +69,7 @@ export const products = [
         price: 54.9,
         categories: ["combos", "frango"],
         image: cluckoMolhos,
+        cardColor: colors.colorLightCream,
         // detalhes (mock: textos e composição demonstrativos)
         subtitle: "Frango com molhos",
         detailsTitle: "Para mergulhar sem medo",
@@ -80,6 +85,7 @@ export const products = [
         price: 79.99,
         categories: ["combos", "frango"],
         image: cluckaoFriends,
+        cardColor: colors.colorButterYellow,
         // detalhes (mock: textos e composição demonstrativos)
         subtitle: "Para a galera",
         detailsTitle: "Reúna os amigos",
@@ -95,6 +101,7 @@ export const products = [
         price: 179.9,
         categories: ["combos", "porcoes"],
         image: multiClucko,
+        cardColor: colors.colorLightPeach,
         // detalhes (mock: textos e composição demonstrativos)
         subtitle: "Porções variadas",
         detailsTitle: "Um banquete de porções",

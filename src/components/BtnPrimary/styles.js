@@ -11,6 +11,9 @@ export const styles = StyleSheet.create({
         alignItems: "center",
         justifyContent: "center",
     },
+    btnDisabled: {
+        opacity: 0.5,
+    },
     txtBtnPrimary: {
         ...typography.buttonXL,
         color: colors.colorWhite,

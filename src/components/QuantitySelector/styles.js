@@ -30,4 +30,23 @@ export const styles = StyleSheet.create({
         textAlign: "center",
         color: colors.colorDarkWine,
     },
+    // 124 x 32 no carrinho
+    containerCompact: {
+        width: 124,
+        height: 32,
+        borderRadius: 16,
+        backgroundColor: colors.colorLightCream,
+    },
+    containerNarrow: {
+        width: 108,
+    },
+    btnCompact: {
+        width: 32,
+        height: 32,
+        borderRadius: 16,
+    },
+    quantityCompact: {
+        ...typography.labelM,
+        fontStyle: "normal",
+    },
 });
