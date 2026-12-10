@@ -5,9 +5,10 @@ import { styles } from "./styles";
 import { colors } from "../../themes/colors";
 import { InputInformation } from "../../components/inputInformation";
 import { BtnPrimary } from "../../components/BtnPrimary";
+import { BtnBack } from "../../components/BtnBack";
+import { Divider } from "../../components/Divider";
 import { BackgroundPattern } from "../../components/BackgroundPattern";
 import logo from "../../assets/images/Logo.png";
-import back from "../../assets/images/Back.png";
 
 export const RegisterScreen = () => {
     const navigation = useNavigation();
@@ -49,9 +50,7 @@ export const RegisterScreen = () => {
                     showsVerticalScrollIndicator={false}
                     keyboardShouldPersistTaps="handled"
                 >
-                    <Pressable style={styles.btnBack} onPress={() => navigation.goBack()} hitSlop={12}>
-                        <Image source={back} style={styles.imgBack} resizeMode="contain" />
-                    </Pressable>
+                    <BtnBack onPress={() => navigation.goBack()} />
 
                     <View style={styles.logoBox}>
                         <Image source={logo} style={styles.logo} resizeMode="contain" />
@@ -116,14 +115,10 @@ export const RegisterScreen = () => {
 
                     <BtnPrimary title="Criar conta" onPress={handleRegister} style={styles.btnRegister} />
 
-                    <View style={styles.divider}>
-                        <View style={styles.line} />
-                        <Text style={styles.dividerText}>Já tenho conta</Text>
-                        <View style={styles.line} />
-                    </View>
+                    <Divider title="Já tenho conta" style={styles.divider} textStyle={styles.dividerText} />
 
-                    {/* onPress será ligado à LoginScreen quando ela existir */}
-                    <Pressable hitSlop={10}>
+                    {/* replace: não empilha Cadastro e Login um sobre o outro */}
+                    <Pressable onPress={() => navigation.replace("login")} hitSlop={10}>
                         <Text style={styles.login}>Entrar</Text>
                     </Pressable>
                 </ScrollView>
