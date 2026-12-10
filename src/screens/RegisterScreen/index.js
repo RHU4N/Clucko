@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { View, Text, Image, Pressable, ScrollView, KeyboardAvoidingView, Alert } from "react-native";
+import { View, Text, Image, Pressable, ScrollView, KeyboardAvoidingView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { styles } from "./styles";
 import { colors } from "../../themes/colors";
@@ -18,25 +18,6 @@ export const RegisterScreen = () => {
     const [phone, setPhone] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
-
-    // Validações locais (o cadastro real será feito em outra etapa)
-    const handleRegister = () => {
-        const phoneNumbers = phone.replace(/\D/g, ""); // só os números do celular
-
-        if (!name || !email || !phone || !password || !confirmPassword) {
-            Alert.alert("Atenção", "Preencha todos os campos.");
-        } else if (!/^\S+@\S+\.\S+$/.test(email)) {
-            Alert.alert("Atenção", "Digite um e-mail válido.");
-        } else if (phoneNumbers.length < 10 || phoneNumbers.length > 11) {
-            Alert.alert("Atenção", "Digite um celular válido com DDD.");
-        } else if (password.length < 8) {
-            Alert.alert("Atenção", "A senha precisa ter pelo menos 8 caracteres.");
-        } else if (password !== confirmPassword) {
-            Alert.alert("Atenção", "As senhas não são iguais.");
-        } else {
-            Alert.alert("Tudo certo", "Os dados estão válidos. O cadastro ainda será conectado ao servidor.");
-        }
-    };
 
     return (
         <View style={styles.container}>
@@ -113,7 +94,8 @@ export const RegisterScreen = () => {
                         <Text style={styles.termsLink}>Política de Privacidade</Text>.
                     </Text>
 
-                    <BtnPrimary title="Criar conta" onPress={handleRegister} style={styles.btnRegister} />
+                    {/* Tela só visual: não valida nada, apenas abre a Home */}
+                    <BtnPrimary title="Criar conta" onPress={() => navigation.navigate("home")} style={styles.btnRegister} />
 
                     <Divider title="Já tenho conta" style={styles.divider} textStyle={styles.dividerText} />
 

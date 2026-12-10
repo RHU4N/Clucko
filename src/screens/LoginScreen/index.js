@@ -21,19 +21,6 @@ export const LoginScreen = () => {
     const [password, setPassword] = useState("");
     const [remember, setRemember] = useState(false);
 
-    // Validações locais (o login real será feito em outra etapa)
-    const handleLogin = () => {
-        if (!email) {
-            Alert.alert("Atenção", "Digite seu e-mail.");
-        } else if (!/^\S+@\S+\.\S+$/.test(email)) {
-            Alert.alert("Atenção", "Digite um e-mail válido.");
-        } else if (!password) {
-            Alert.alert("Atenção", "Digite sua senha.");
-        } else {
-            Alert.alert("Em breve", "O acesso à conta ainda não está disponível.");
-        }
-    };
-
     // Usado nas opções que ainda não foram implementadas
     const handleUnavailable = () => {
         Alert.alert("Em breve", "Essa opção ainda não está disponível.");
@@ -106,7 +93,8 @@ export const LoginScreen = () => {
                         </Pressable>
                     </View>
 
-                    <BtnPrimary title="Entrar" onPress={handleLogin} style={styles.btnLogin} />
+                    {/* Tela só visual: não valida nada, apenas abre a Home */}
+                    <BtnPrimary title="Entrar" onPress={() => navigation.navigate("home")} style={styles.btnLogin} />
 
                     <Divider
                         title="ou entre com"
