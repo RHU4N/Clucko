@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react"
-import { Alert, Image, ScrollView, Text, useWindowDimensions, View } from "react-native"
+import { useContext, useMemo, useState } from "react"
+import { Image, ScrollView, Text, useWindowDimensions, View } from "react-native"
 import { useNavigation, useRoute } from "@react-navigation/native"
 import { styles } from "./styles"
 import { colors } from "../../themes/colors"
@@ -13,11 +13,14 @@ import { QuantitySelector } from "../../components/QuantitySelector"
 import { BtnPrimary } from "../../components/BtnPrimary"
 import { formatPrice, products } from "../../data/products"
 import { sides, sodas } from "../../data/sides"
+import { calculateItemTotal } from "../../data/pricing"
+import { CartContext } from "../../context/CartContext"
 
 export const ProductDetailsScreen = () => {
     const navigation = useNavigation()
     const route = useRoute()
     const { width, height } = useWindowDimensions()
+    const { addItem } = useContext(CartContext)
 
     const productId = route.params?.productId
     const product = products.find((item) => item.id === productId)
@@ -29,18 +32,11 @@ export const ProductDetailsScreen = () => {
     const [selectedExtraSoda, setSelectedExtraSoda] = useState(null) // refri extra
     const [sodaTarget, setSodaTarget] = useState(null) // de qual card o seletor foi aberto
 
-    // Total em centavos inteiros, para não ter erro de número decimal
-    const total = useMemo(() => {
-        if (!product) return 0
-
-        const extrasTotal = sides
-            .filter((side) => selectedExtras.includes(side.id))
-            .reduce((sum, side) => sum + Math.round(side.price * 100), 0)
-
-        const productPrice = Math.round(product.price * 100)
-
-        return ((productPrice + extrasTotal) * quantity) / 100
-    }, [product, selectedExtras, quantity])
+    // mesmo cálculo do carrinho (em centavos)
+    const total = useMemo(
+        () => calculateItemTotal({ productId, quantity, selectedExtras }) / 100,
+        [productId, selectedExtras, quantity]
+    )
 
     if (!product) {
         return (
@@ -94,19 +90,18 @@ export const ProductDetailsScreen = () => {
     }
 
     const handleAddToCart = () => {
-        // objeto que a futura CartScreen vai receber
-        const orderItem = {
+        // um segundo toque rápido não adiciona de novo
+        if (!navigation.isFocused()) return
+
+        addItem({
             productId: product.id,
             quantity,
             spiceLevel,
             selectedExtras,
             sodaId: selectedSoda,
             extraSodaId: selectedExtras.includes("extraSoda") ? selectedExtraSoda : null,
-            total,
-        }
-
-        console.log("Pedido preparado:", orderItem)
-        Alert.alert("Em breve", "O carrinho ainda não foi implementado, então o pedido não foi salvo.")
+        })
+        navigation.navigate("cart")
     }
 
     return (

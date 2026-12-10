@@ -4,6 +4,7 @@ import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import AppRoutes from "./routes/routes";
 import { colors } from "./themes/colors";
+import { CartProvider } from "./context/CartContext";
 
 // Mantém o splash nativo visível até as fontes carregarem
 NativeSplashScreen.preventAutoHideAsync().catch(() => {});
@@ -27,7 +28,9 @@ export default function App() {
       {/* Safe Area única para todas as telas */}
       <SafeAreaView style={{ flex: 1, backgroundColor: colors.colorOffWhite }}>
         <StatusBar style="dark" />
-        <AppRoutes />
+        <CartProvider>
+          <AppRoutes />
+        </CartProvider>
       </SafeAreaView>
     </SafeAreaProvider>
   );
