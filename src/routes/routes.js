@@ -2,6 +2,7 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { NavigationContainer } from "@react-navigation/native";
 import { SplashScreen } from "../screens/SplashScreen";
 import { LoginRegisterScreen } from "../screens/LoginRegisterScreen";
+import { RegisterScreen } from "../screens/RegisterScreen";
 
 const Stack = createNativeStackNavigator();
 
@@ -17,6 +18,10 @@ export default function AppRoutes() {
                     name="loginRegister"
                     component={LoginRegisterScreen}
                     options={{ animation: "fade" }}
+                />
+                <Stack.Screen
+                    name="register"
+                    component={RegisterScreen}
                 />
             </Stack.Navigator>
         </NavigationContainer>

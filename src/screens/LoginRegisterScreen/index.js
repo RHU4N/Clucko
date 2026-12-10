@@ -1,4 +1,5 @@
 import { View, Image, Text, ScrollView } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 import { styles } from "./styles";
 import { colors } from "../../themes/colors";
 import { BtnPrimary } from "../../components/BtnPrimary";
@@ -7,6 +8,8 @@ import { BackgroundPattern } from "../../components/BackgroundPattern";
 import logo from "../../assets/images/Logo.png";
 
 export const LoginRegisterScreen = () => {
+    const navigation = useNavigation();
+
     return (
         <View style={styles.container}>
             {/* Fundo decorativo com os ícones do Figma */}
@@ -35,10 +38,10 @@ export const LoginRegisterScreen = () => {
                     </Text>
                 </View>
 
-                {/* onPress será ligado à LoginScreen e à RegisterScreen quando essas telas existirem */}
+                {/* onPress do Entrar será ligado à LoginScreen quando ela existir */}
                 <View style={styles.actions}>
                     <BtnPrimary title="Entrar" />
-                    <BtnSign title="Criar conta" />
+                    <BtnSign title="Criar conta" onPress={() => navigation.navigate("register")} />
                 </View>
 
                 <Text style={styles.footer}>Seu próximo pedido começa aqui.</Text>
