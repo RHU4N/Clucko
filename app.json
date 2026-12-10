@@ -1,20 +1,19 @@
 {
   "expo": {
-    "name": "clucko",
+    "name": "Clucko",
     "slug": "clucko",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/icon-square.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true
     },
     "android": {
+      "package": "com.rhuan.clucko",
       "adaptiveIcon": {
         "backgroundColor": "#B9314F",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "foregroundImage": "./assets/android-icon-foreground.png"
       }
     },
     "web": {
