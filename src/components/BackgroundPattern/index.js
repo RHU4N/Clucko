@@ -111,6 +111,27 @@ const patterns = {
         { group: "A", top: "80%", left: "81%", rotate: "-23deg" },
         { group: "D", top: "79%", left: "33%", rotate: "-11deg", scale: 0.8 },
     ],
+    // atrás do header e do card de acompanhamento (nunca sobre o mapa)
+    maps: [
+        { group: "A", top: "20%", left: "1%", rotate: "17deg" },
+        { group: "B", top: "40%", left: "22%", rotate: "-12deg", scale: 0.8 },
+        { group: "C", top: "28%", left: "82%", rotate: "11deg" },
+        { group: "D", top: "44%", left: "70%", rotate: "-14deg" },
+        { group: "A", top: "66%", left: "-5%", rotate: "-9deg", scale: 0.8 },
+        { group: "B", top: "78%", left: "90%", rotate: "13deg", scale: 0.8 },
+    ],
+    // atrás do header e dos cards do carrinho
+    cart: [
+        { group: "A", top: "0%", left: "3%", rotate: "-14deg", scale: 0.8 },
+        { group: "B", top: "0%", left: "78%", rotate: "11deg" },
+        { group: "C", top: "13%", left: "18%", rotate: "-8deg" },
+        { group: "D", top: "17%", left: "88%", rotate: "-12deg" },
+        { group: "A", top: "46%", left: "-3%", rotate: "-14deg", scale: 0.8 },
+        { group: "B", top: "48%", left: "82%", rotate: "11deg" },
+        { group: "C", top: "73%", left: "35%", rotate: "-8deg" },
+        { group: "D", top: "91%", left: "-3%", rotate: "-12deg" },
+        { group: "A", top: "92%", left: "82%", rotate: "-14deg", scale: 0.8 },
+    ],
     homeHeader: [
         { group: "C", top: "2%", left: "4%", rotate: "15deg" },
         { group: "B", top: "9%", left: "77%", rotate: "-12deg" },
