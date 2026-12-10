@@ -54,6 +54,11 @@ export const styles = StyleSheet.create({
         padding: 24,
         backgroundColor: colors.colorOffWhite,
     },
+    notFoundTitle: {
+        ...typography.headingH3,
+        color: colors.colorDarkWine,
+        textAlign: "center",
+    },
     notFoundButton: {
         height: 52,
     },

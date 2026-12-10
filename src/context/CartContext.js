@@ -9,6 +9,7 @@ const createItemId = ({ productId, spiceLevel, selectedExtras, sodaId, extraSoda
 // Carrinho compartilhado entre as telas (fica só na memória, some ao fechar o app)
 export const CartProvider = ({ children }) => {
     const [cartItems, setCartItems] = useState([])
+    const [lastOrder, setLastOrder] = useState(null) // pedido acompanhado na aba Pedidos
 
     const addItem = (newItem) => {
         const id = createItemId(newItem)
@@ -37,11 +38,24 @@ export const CartProvider = ({ children }) => {
 
     const increaseQuantity = (id) => changeQuantity(id, 1)
     const decreaseQuantity = (id) => changeQuantity(id, -1)
-    const clearCart = () => setCartItems([])
+
+    // guarda o pedido finalizado e esvazia o carrinho
+    const finishOrder = (order) => {
+        setLastOrder(order)
+        setCartItems([])
+    }
 
     return (
         <CartContext.Provider
-            value={{ cartItems, addItem, removeItem, increaseQuantity, decreaseQuantity, clearCart }}
+            value={{
+                cartItems,
+                lastOrder,
+                addItem,
+                removeItem,
+                increaseQuantity,
+                decreaseQuantity,
+                finishOrder,
+            }}
         >
             {children}
         </CartContext.Provider>

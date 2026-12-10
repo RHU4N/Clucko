@@ -1,5 +1,6 @@
 import { StyleSheet } from "react-native";
 import { colors } from "../../themes/colors";
+import { TAB_BAR_OVERLAP } from "../../components/CustomBottomTab/style";
 import { fontSizes, typography } from "../../themes/fonts";
 
 export const styles = StyleSheet.create({
@@ -68,7 +69,7 @@ export const styles = StyleSheet.create({
     },
     sheet: {
         paddingTop: 11,
-        paddingBottom: 16,
+        paddingBottom: 12 + TAB_BAR_OVERLAP,
         paddingHorizontal: 24,
         backgroundColor: colors.colorWhite,
         borderTopLeftRadius: 24,
@@ -76,7 +77,7 @@ export const styles = StyleSheet.create({
     },
     sheetCompact: {
         paddingTop: 6,
-        paddingBottom: 10,
+        paddingBottom: 4 + TAB_BAR_OVERLAP,
     },
     summaryTitle: {
         ...typography.headingH2,

@@ -53,7 +53,9 @@ export const ProductDetailsScreen = () => {
     }
 
     // 281 no frame 420 x 912 do Figma: diminui pela largura ou pela altura, o que for menor
-    const imageSize = Math.min(Math.ceil((width * 281) / 420), Math.ceil((height * 281) / 912))
+    // em telas baixas a foto encolhe mais, porque a barra inferior ocupa parte da altura
+    const fittedSize = Math.min(Math.ceil((width * 281) / 420), Math.ceil((height * 281) / 912))
+    const imageSize = height < 700 ? Math.ceil(fittedSize * 0.7) : fittedSize
     // o painel branco cobre a sobra transparente de baixo da foto
     const imageOverlap = Math.ceil((imageSize * 19) / 281)
 

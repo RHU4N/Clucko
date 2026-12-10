@@ -1,5 +1,6 @@
 import { StyleSheet } from "react-native";
 import { colors } from "../../themes/colors";
+import { TAB_BAR_OVERLAP } from "../../components/CustomBottomTab/style";
 import { fontWeights, typography } from "../../themes/fonts";
 
 export const styles = StyleSheet.create({
@@ -67,7 +68,7 @@ export const styles = StyleSheet.create({
         marginTop: 20,
     },
     content: {
-        paddingBottom: 24,
+        paddingBottom: 24 + TAB_BAR_OVERLAP,
     },
     block: {
         paddingHorizontal: 24,

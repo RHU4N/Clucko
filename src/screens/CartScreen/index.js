@@ -15,7 +15,7 @@ import { calculateItemTotal, DELIVERY_FEE_IN_CENTS } from "../../data/pricing"
 export const CartScreen = () => {
     const navigation = useNavigation()
     const { width, height } = useWindowDimensions()
-    const { cartItems, removeItem, increaseQuantity, decreaseQuantity, clearCart } = useContext(CartContext)
+    const { cartItems, removeItem, increaseQuantity, decreaseQuantity, finishOrder } = useContext(CartContext)
 
     const isEmpty = cartItems.length === 0
     const compact = height < 700 // telas baixas: sobra mais espaço para a lista
@@ -57,13 +57,14 @@ export const CartScreen = () => {
             total: summary.total / 100,
             status: "confirmed",
             estimatedSeconds: 868,
+            estimatedEndsAt: Date.now() + 868 * 1000,
             createdAt: new Date().toISOString(),
         }
 
-        // volta para a Home e abre o acompanhamento: o botão voltar não passa por um carrinho vazio
-        navigation.popTo("home")
-        navigation.navigate("maps", { order })
-        clearCart()
+        finishOrder(order)
+        // a aba Início volta para a Home e o acompanhamento abre na aba Pedidos
+        navigation.navigate("homeTab", { screen: "home", pop: true })
+        navigation.navigate("maps")
         Alert.alert("Pedido simulado", "Esta é uma demonstração: nenhum pagamento foi feito.")
     }
 
@@ -84,7 +85,7 @@ export const CartScreen = () => {
                     </Text>
                     {/* fora das telas de entrada, a logo sempre volta para a Home */}
                     <Pressable
-                        onPress={() => navigation.popTo("home")}
+                        onPress={() => navigation.navigate("homeTab", { screen: "home", pop: true })}
                         accessibilityRole="button"
                         accessibilityLabel="Voltar para a Home"
                     >
@@ -108,14 +109,15 @@ export const CartScreen = () => {
 
                     {isEmpty && (
                         <View style={styles.empty}>
-                            <Feather name="shopping-cart" size={48} color={colors.colorDeepRose} />
+                            {/* em telas baixas o ícone sai, para o botão não ficar escondido */}
+                            {!compact && <Feather name="shopping-cart" size={48} color={colors.colorDeepRose} />}
                             <Text style={styles.emptyTitle}>Seu carrinho está vazio.</Text>
                             <Text style={styles.emptyText}>
                                 Adicione seus favoritos e aproveite o sabor do Clucko.
                             </Text>
                             <BtnPrimary
                                 title="Explorar cardápio"
-                                onPress={() => navigation.popTo("home")}
+                                onPress={() => navigation.navigate("homeTab", { screen: "home", pop: true })}
                                 style={styles.emptyButton}
                                 textStyle={styles.buttonText}
                             />

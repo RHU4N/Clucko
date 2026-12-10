@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Clucko",
+    "name": "Clucko Tabs",
     "slug": "clucko",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -10,7 +10,7 @@
       "supportsTablet": true
     },
     "android": {
-      "package": "com.rhuan.clucko",
+      "package": "com.rhuan.clucko.tabs",
       "adaptiveIcon": {
         "backgroundColor": "#B9314F",
         "foregroundImage": "./assets/android-icon-foreground.png"

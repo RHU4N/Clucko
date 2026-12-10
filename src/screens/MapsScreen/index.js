@@ -1,5 +1,6 @@
+import { useContext } from "react"
 import { Alert, Pressable, Share, Text, useWindowDimensions, View } from "react-native"
-import { useNavigation, useRoute } from "@react-navigation/native"
+import { useNavigation } from "@react-navigation/native"
 import { Feather } from "@react-native-vector-icons/feather"
 import { styles } from "./styles"
 import { colors } from "../../themes/colors"
@@ -9,28 +10,22 @@ import { BtnPrimary } from "../../components/BtnPrimary"
 import { Logo } from "../../components/Logo"
 import { OrderStatus } from "../../components/OrderStatus"
 import { DeliveryMap } from "../../components/DeliveryMap"
-import { orders, orderStatuses } from "../../data/orders"
+import { orderStatuses } from "../../data/orders"
+import { CartContext } from "../../context/CartContext"
 
 export const MapsScreen = () => {
     const navigation = useNavigation()
-    const route = useRoute()
     const { width, height } = useWindowDimensions()
 
-    // pedido vindo do carrinho; sem ele, busca pelo id (sem id: o demonstrativo, para testes)
-    const orderId = route.params?.orderId ?? orders[0].id
-    const order = route.params?.order ?? orders.find((item) => item.id === orderId)
+    // último pedido finalizado no carrinho
+    const { lastOrder: order } = useContext(CartContext)
 
-    // 420 x 888 é o frame do Figma sem a barra de status; em telas menores a logo diminui
-    const scale = Math.min(1, width / 420, height / 888)
-    const compact = height < 760
+    // abaixo do frame do Figma (888 sem a barra de status) a logo e o card encolhem,
+    // para sobrar espaço para o mapa acima da barra inferior
+    const compact = height < 880
+    const scale = Math.min(1, width / 420, height / 888) * (compact ? 0.8 : 1)
 
-    const handleBack = () => {
-        if (navigation.canGoBack()) {
-            navigation.goBack()
-        } else {
-            navigation.popTo("home")
-        }
-    }
+    const handleGoHome = () => navigation.navigate("homeTab", { screen: "home", pop: true })
 
     const handleShare = async () => {
         const status = orderStatuses.find((item) => item.id === order.status)
@@ -47,10 +42,11 @@ export const MapsScreen = () => {
     if (!order) {
         return (
             <View style={styles.notFound}>
-                <Text style={styles.title}>Pedido não encontrado.</Text>
+                <Feather name="map-pin" size={48} color={colors.colorDeepRose} />
+                <Text style={styles.notFoundTitle}>Nenhum pedido em andamento.</Text>
                 <BtnPrimary
-                    title="Voltar para o início"
-                    onPress={() => navigation.popTo("home")}
+                    title="Explorar cardápio"
+                    onPress={handleGoHome}
                     style={styles.notFoundButton}
                     textStyle={styles.notFoundText}
                 />
@@ -70,7 +66,7 @@ export const MapsScreen = () => {
                 />
 
                 <View style={styles.header}>
-                    <BtnBack onPress={handleBack} style={styles.back} size={32} />
+                    <BtnBack onPress={() => navigation.goBack()} style={styles.back} size={32} />
                     <Text style={styles.title} numberOfLines={1} adjustsFontSizeToFit>
                         Acompanhe seu pedido
                     </Text>
@@ -88,7 +84,7 @@ export const MapsScreen = () => {
                 {/* fora das telas de entrada, a logo sempre volta para a Home */}
                 <Pressable
                     style={styles.logo}
-                    onPress={() => navigation.popTo("home")}
+                    onPress={handleGoHome}
                     accessibilityRole="button"
                     accessibilityLabel="Voltar para a Home"
                 >

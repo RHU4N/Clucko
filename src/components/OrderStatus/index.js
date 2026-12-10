@@ -8,8 +8,12 @@ import { orderStatuses } from "../../data/orders"
 // Quem usa passa key={order.id}, para o contador reiniciar se o pedido mudar
 export const OrderStatus = ({ order, compact }) => {
     // guarda o horário de término: o contador não atrasa com o app em segundo plano
-    const [estimatedEnd] = useState(() => Date.now() + order.estimatedSeconds * 1000)
-    const [remainingSeconds, setRemainingSeconds] = useState(order.estimatedSeconds)
+    const [estimatedEnd] = useState(
+        () => order.estimatedEndsAt ?? Date.now() + order.estimatedSeconds * 1000
+    )
+    const [remainingSeconds, setRemainingSeconds] = useState(() =>
+        Math.max(0, Math.ceil((estimatedEnd - Date.now()) / 1000))
+    )
 
     useEffect(() => {
         const interval = setInterval(() => {

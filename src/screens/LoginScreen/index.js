@@ -94,7 +94,7 @@ export const LoginScreen = () => {
                     </View>
 
                     {/* Tela só visual: não valida nada, apenas abre a Home */}
-                    <BtnPrimary title="Entrar" onPress={() => navigation.navigate("home")} style={styles.btnLogin} />
+                    <BtnPrimary title="Entrar" onPress={() => navigation.navigate("main")} style={styles.btnLogin} />
 
                     <Divider
                         title="ou entre com"

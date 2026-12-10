@@ -95,7 +95,7 @@ export const RegisterScreen = () => {
                     </Text>
 
                     {/* Tela só visual: não valida nada, apenas abre a Home */}
-                    <BtnPrimary title="Criar conta" onPress={() => navigation.navigate("home")} style={styles.btnRegister} />
+                    <BtnPrimary title="Criar conta" onPress={() => navigation.navigate("main")} style={styles.btnRegister} />
 
                     <Divider title="Já tenho conta" style={styles.divider} textStyle={styles.dividerText} />
 
